@@ -1,0 +1,34 @@
+name: Request Private Repo Access
+description: Request collaborator or preview access to a private repository listed in Awesome GenAI.
+title: "Access Request: "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request access to a private experimental or featured repository under `cc4i`.
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      description: Select the private repository you would like access to.
+      options:
+        - coda
+        - codahive
+        - nexshift-agent
+    validations:
+      required: true
+  - type: input
+    id: github_handle
+    attributes:
+      label: Your GitHub Username
+      placeholder: "@your-username"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Intended Use / Context
+      description: Briefly describe why you are requesting access or what you are exploring.
+    validations:
+      required: true

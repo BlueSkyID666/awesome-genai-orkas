@@ -13,7 +13,7 @@
 
 ## Contents
 
-- [AI Lab (Original Experiments)](#-ai-lab-original-experiments)
+- [Featured Projects](#-featured-projects)
 - [Foundation Models & APIs](#-foundation-models--apis)
 - [Agent Frameworks & Orchestration](#-agent-frameworks--orchestration)
 - [Protocols, Tools & Interoperability](#-protocols-tools--interoperability)
@@ -23,21 +23,18 @@
 - [Evaluation, Observability & Guardrails](#-evaluation-observability--guardrails)
 - [Serving, Inference & Infrastructure](#-serving-inference--infrastructure)
 - [Cookbooks, Benchmarks & Papers](#-cookbooks-benchmarks--papers)
+- [AI Lab (Original Experiments)](#-ai-lab-original-experiments)
 
 ---
 
-## 🧪 AI Lab (Original Experiments)
+## ⭐ Featured Projects
 
-Independent public and experimental Generative AI applications built by [cc4i](https://github.com/cc4i).
+Flagship public and private projects built by [cc4i](https://github.com/cc4i). Private repositories include a one-click link to request access.
 
+- [mustang-67-fastback](https://github.com/cc4i/mustang-67-fastback) - 100% procedural Python/Blender 1:20 printable RC 1967 Mustang Fastback with an [interactive 3D studio](https://cc4i.github.io/mustang-67-fastback/) and optional Gemini Robotics ER autonomous upgrade.
 - [kais](https://github.com/cc4i/kais) - Model-agnostic Kubernetes terminal UI (Bubble Tea v2) and headless SRE diagnostic CLI with four zero-token cockpits and policy-gated AI triage.
-- [mustang-67-fastback](https://github.com/cc4i/mustang-67-fastback) - 100% procedural Python/Blender 1:20 printable RC 1967 Mustang Fastback with an interactive 3D studio and optional Gemini Robotics ER autonomous upgrade.
-- [story-gen](https://github.com/cc4i/story-gen) - End-to-end AI video storytelling platform turning ideas into characters, storyboards, scenes, audio, and merged videos with Google ADK, Gemini, Imagen, and Veo.
-- [deep-search-adk](https://github.com/cc4i/deep-search-adk) - Multi-agent Deep Research assistant built on Google Agent Development Kit (ADK) with a FastAPI backend and evaluation suite.
-- [rrd-console-adk](https://github.com/cc4i/rrd-console-adk) - Real-time Reputation Defender multi-agent console built with Google ADK and AlloyDB for social sentiment analysis and metadata operations.
-- [nexshift-agent](https://github.com/cc4i/nexshift-agent) *(Private)* - AI-powered hospital nurse rostering multi-agent system combining Google ADK with OR-Tools constraint optimization.
-- [coda](https://github.com/cc4i/coda) *(Private)* - GenAI communication coaching platform with Gemini Live voice simulations, multi-persona rooms, screen sharing, and analytics.
-- [codahive](https://github.com/cc4i/codahive) *(Private)* - Digital People, multi-agent Roundtable, and Vanguard playbook orchestration platform supporting voice and text collaboration.
+- [coda](https://github.com/cc4i/coda) *(Private · [Request Access](https://github.com/cc4i/awesome-genai/issues/new?template=request-access.yml&title=Access+Request%3A+coda&repo=coda))* - GenAI communication coaching platform with Gemini Live voice simulations, multi-persona rooms, screen sharing, and analytics.
+- [codahive](https://github.com/cc4i/codahive) *(Private · [Request Access](https://github.com/cc4i/awesome-genai/issues/new?template=request-access.yml&title=Access+Request%3A+codahive&repo=codahive))* - Digital People, multi-agent Roundtable, and Vanguard playbook orchestration platform supporting voice and text collaboration.
 
 ## 🧠 Foundation Models & APIs
 
@@ -128,6 +125,15 @@ Independent public and experimental Generative AI applications built by [cc4i](h
 - [LMArena](https://lmarena.ai/) - Open crowdsourced platform for blind human pairwise evaluation of foundation models.
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - Seminal paper introducing the Transformer architecture.
 - [ReAct: Synergizing Reasoning and Acting](https://arxiv.org/abs/2210.03629) - Foundational agent paper interleaving chain-of-thought reasoning with external tool execution.
+
+## 🧪 AI Lab (Original Experiments)
+
+Independent experimental Generative AI prototypes and agent demos built by [cc4i](https://github.com/cc4i).
+
+- [story-gen](https://github.com/cc4i/story-gen) - End-to-end AI video storytelling platform turning ideas into characters, storyboards, scenes, audio, and merged videos with Google ADK, Gemini, Imagen, and Veo.
+- [deep-search-adk](https://github.com/cc4i/deep-search-adk) - Multi-agent Deep Research assistant built on Google Agent Development Kit (ADK) with a FastAPI backend and evaluation suite.
+- [rrd-console-adk](https://github.com/cc4i/rrd-console-adk) - Real-time Reputation Defender multi-agent console built with Google ADK and AlloyDB for social sentiment analysis and metadata operations.
+- [nexshift-agent](https://github.com/cc4i/nexshift-agent) *(Private · [Request Access](https://github.com/cc4i/awesome-genai/issues/new?template=request-access.yml&title=Access+Request%3A+nexshift-agent&repo=nexshift-agent))* - AI-powered hospital nurse rostering multi-agent system combining Google ADK with OR-Tools constraint optimization.
 
 ---
 

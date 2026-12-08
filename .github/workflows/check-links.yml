@@ -21,8 +21,9 @@ jobs:
             --verbose
             --no-progress
             --exclude "^https://github\.com/cc4i/(nexshift-agent|coda|codahive)$"
+            --exclude "^https://github\.com/cc4i/awesome-genai/issues/new"
             --exclude "^https://awesome\.re$"
             "README.md" "CONTRIBUTING.md"
-          # nexshift-agent, coda, and codahive are excluded because they are currently private repositories.
+          # Private repos (nexshift-agent, coda, codahive) and issues/new (requires login) are excluded.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
