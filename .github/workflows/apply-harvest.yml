@@ -1,0 +1,72 @@
+name: Apply Approved Harvest
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  apply-approved:
+    if: >-
+      github.actor == 'cc4i' &&
+      contains(github.event.issue.labels.*.name, 'harvest-digest') &&
+      (
+        (github.event_name == 'issues' && github.event.label.name == 'approved-for-pr') ||
+        (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/apply'))
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply approved items from digest issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.md
+          python3 harvester/apply_approved.py \
+            --issue-body-file /tmp/issue_body.md \
+            --issue-number "$ISSUE_NUMBER" \
+            --summary-out /tmp/apply_summary.md
+      - name: Open PR or record skipped items
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if git diff --quiet README.md harvester/seen.json; then
+            gh issue comment "$ISSUE_NUMBER" --body "No changes detected in README.md or harvester/seen.json."
+            exit 0
+          fi
+
+          BRANCH="harvest/issue-${ISSUE_NUMBER}-$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add README.md harvester/seen.json
+          git commit -m "chore: apply harvest digest #${ISSUE_NUMBER}"
+          git push origin "$BRANCH"
+
+          {
+            echo "Applies human-approved items from Harvest Digest #${ISSUE_NUMBER}."
+            echo ""
+            cat /tmp/apply_summary.md
+            echo ""
+            echo "Closes #${ISSUE_NUMBER}"
+          } > /tmp/pr_body.md
+
+          PR_URL=$(gh pr create \
+            --title "feat: apply harvest digest #${ISSUE_NUMBER}" \
+            --body-file /tmp/pr_body.md \
+            --base main \
+            --head "$BRANCH")
+
+          gh issue comment "$ISSUE_NUMBER" --body "Opened PR for review: ${PR_URL}"

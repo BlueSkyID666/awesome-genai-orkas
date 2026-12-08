@@ -1,0 +1,70 @@
+{
+  "gemini_model": "gemini-4-hydrogen",
+  "lookback_days": 7,
+  "max_candidates": 12,
+  "thresholds": {
+    "github_min_stars": 150,
+    "github_created_days": 60,
+    "hn_min_points": 60,
+    "hf_paper_min_upvotes": 20,
+    "hf_space_min_trending": 50,
+    "hf_model_min_trending": 100
+  },
+  "github_queries": [
+    "topic:ai-agents pushed:>={since_date}",
+    "mcp server llm pushed:>={since_date}",
+    "robotics vla embodied llm pushed:>={since_date}",
+    "agent memory rag eval pushed:>={since_date}",
+    "mlx gguf vllm inference pushed:>={since_date}"
+  ],
+  "categories": [
+    {
+      "heading": "🧬 Open-Weight & Frontier Models",
+      "keywords": ["model", "weights", "checkpoint", "moe", "qwen", "gemma", "llama", "deepseek", "mistral", "diffusion", "flux", "veo", "imagen", "vision-language", "multimodal"]
+    },
+    {
+      "heading": "🧩 Agent Harnesses, Frameworks & Protocols",
+      "keywords": ["agent", "multi-agent", "mcp", "a2a", "protocol", "orchestration", "sandbox", "browser", "tool", "workflow", "harness", "sdk"]
+    },
+    {
+      "heading": "🧠 Memory, RAG & Context Engineering",
+      "keywords": ["memory", "rag", "retrieval", "vector", "graph", "embedding", "chunk", "parse", "pdf", "docling", "context", "crawl"]
+    },
+    {
+      "heading": "🧪 Evaluation, Observability & Guardrails",
+      "keywords": ["eval", "benchmark", "trace", "tracing", "telemetry", "observability", "guardrail", "red-team", "safety", "hallucination", "judge"]
+    },
+    {
+      "heading": "🖥️ Terminal-Native, Coding & SRE Agents",
+      "keywords": ["cli", "tui", "terminal", "coding", "swe", "kubernetes", "k8s", "sre", "ide", "refactor", "git", "debugger"]
+    },
+    {
+      "heading": "🦾 Embodied, Robotics & Physical AI",
+      "keywords": ["robot", "embodied", "vla", "lerobot", "isaac", "mujoco", "blender", "cad", "3d", "hardware", "sim-to-real", "actuator", "drone"]
+    },
+    {
+      "heading": "🗣️ Real-Time Voice, Media & Multi-Agent Worlds",
+      "keywords": ["voice", "audio", "speech", "tts", "stt", "webrtc", "realtime", "live", "video", "avatar", "comfyui", "world", "simulation"]
+    },
+    {
+      "heading": "🧮 Neuro-Symbolic & Solver-Backed AI",
+      "keywords": ["symbolic", "solver", "sat", "smt", "z3", "lean", "theorem", "formal", "verification", "constraint", "or-tools", "dspy", "prolog"]
+    },
+    {
+      "heading": "⚡ Local-First, Serving & Edge Inference",
+      "keywords": ["local", "mlx", "apple silicon", "llama.cpp", "gguf", "quantiz", "vllm", "sglang", "serving", "inference", "kernel", "cuda", "edge", "ollama"]
+    },
+    {
+      "heading": "📡 Signals, Benchmarks & Must-Read Papers",
+      "keywords": ["paper", "arxiv", "leaderboard", "blog", "analysis", "post-training", "rlhf", "survey", "essay", "newsletter"]
+    }
+  ],
+  "blocked_patterns": [
+    "awesome-",
+    "interview-question",
+    "free-chatgpt",
+    "prompt-list",
+    "chatgpt-prompts",
+    "curated-list"
+  ]
+}

@@ -1,0 +1,48 @@
+name: Weekly GenAI Harvest
+
+on:
+  schedule:
+    - cron: "0 1 * * 0"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Days to look back"
+        required: false
+        default: "7"
+      max_items:
+        description: "Maximum candidates in digest"
+        required: false
+        default: "12"
+      gemini_model:
+        description: "Gemini model for curation (when GEMINI_API_KEY secret is set)"
+        required: false
+        default: "gemini-4-hydrogen"
+      dry_run:
+        description: "Preview digest in logs without opening an issue"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run GenAI Harvester
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          ARGS="--lookback-days ${{ inputs.lookback_days || '7' }} --max-items ${{ inputs.max_items || '12' }} --gemini-model ${{ inputs.gemini_model || 'gemini-4-hydrogen' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 harvester/harvest.py $ARGS --dry-run
+          else
+            python3 harvester/harvest.py $ARGS --open-issue
+          fi
