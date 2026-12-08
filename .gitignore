@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temp & logs
+*.tmp
+*.log
